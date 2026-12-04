@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CKA 실전 랩 28 | 2025 개편 대응 한국어 실습 키트 - K8s 실전랩</title>
+<meta name="description" content="2025년 개편된 CKA 범위(Helm·Kustomize, Gateway API, CRD, 확장 인터페이스)를 반영한 한국어 실습 28개. 명령 하나로 자동 채점. Killercoda 무료 실습장에서 바로 동작. 랩 3개 무료.">
+<meta property="og:title" content="CKA 실전 랩 28 | 2025 개편 대응 한국어 실습 키트">
+<meta property="og:description" content="한국어 문제 + 영어 시험 지문, 자동 채점, 4주 워크북. 무료 랩 3개로 먼저 풀어 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://k8slab-kr.github.io/og.png">
+<style>
+  :root { --bg:#0f1b2d; --fg:#1d2433; --muted:#5b6475; --line:#e4e7ee; --accent:#2f6df6; --ok:#14a05c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color:var(--fg); line-height:1.65; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header.hero { background: var(--bg); color:#fff; padding: 64px 0 56px; }
+  .hero h1 { font-size: 40px; line-height:1.25; margin: 0 0 12px; }
+  .hero p.sub { font-size: 19px; color:#c9d4ea; margin: 0 0 28px; }
+  .tags span { display:inline-block; border:1px solid #3b4e72; border-radius: 999px; padding: 4px 12px; margin: 0 6px 8px 0; font-size: 14px; color:#dbe4f7; }
+  .btn { display:inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration:none; margin: 8px 8px 0 0; }
+  .btn.primary { background: var(--accent); color:#fff; }
+  .btn.ghost { border:1px solid #6d82ad; color:#fff; }
+  section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 16px; }
+  pre { background:#111827; color:#e5e7eb; padding: 16px; border-radius: 10px; overflow-x:auto; font-size: 14px; }
+  code { font-family: Consolas, "D2Coding", monospace; }
+  table { width:100%; border-collapse: collapse; font-size: 15px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align:left; }
+  th { color: var(--muted); font-weight: 600; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 16px; }
+  .card { border:1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .card b { display:block; margin-bottom: 6px; }
+  .price { font-size: 30px; font-weight: 800; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .free { color: var(--ok); font-weight:700; font-size: 13px; }
+  details { border:1px solid var(--line); border-radius:10px; padding: 12px 16px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="tags"><span>2025 개편 대응</span><span>한국어</span><span>자동 채점</span><span>Killercoda에서 바로</span></div>
+    <h1>CKA 실전 랩 28</h1>
+    <p class="sub">2025년 바뀐 CKA 범위를 한국어 실습으로 풀고, 명령 한 줄로 바로 채점받는 4주 키트</p>
+    <a class="btn primary" href="#free">무료 랩 3개 먼저 풀기</a>
+    <a class="btn ghost" href="#buy">전체 키트 보기</a>
+  </div>
+</header>
+
+<main class="wrap">
+<section>
+  <h2>이런 분께 만들었습니다</h2>
+  <div class="grid">
+    <div class="card"><b>영어 강의가 오래 걸리는 분</b>문제와 해설은 한국어, 시험 형식에 익숙해지도록 영어 지문(Task)도 함께 넣었습니다.</div>
+    <div class="card"><b>개편 전 자료가 헷갈리는 분</b>2025-02 개편으로 들어온 Helm·Kustomize, Gateway API, CRD, 확장 인터페이스(CNI·CSI·CRI)를 랩으로 다룹니다.</div>
+    <div class="card"><b>풀어 보고 맞았는지 확인하고 싶은 분</b><code>./lab check</code> 한 줄로 항목별 통과 여부를 바로 보여 줍니다.</div>
+  </div>
+</section>
+
+<section id="free">
+  <h2>무료 랩 3개로 먼저 풀어 보세요</h2>
+  <p>killercoda.com에서 무료 <b>Kubernetes</b> 실습장(kubeadm 2노드)을 열고 controlplane 터미널에 붙여 넣으세요.</p>
+<pre><code>git clone https://github.com/k8slab-kr/cka-lab-free cka-lab &amp;&amp; cd cka-lab &amp;&amp; chmod +x lab
+./lab env        # 부가 구성요소 설치 (세션마다 처음 한 번, 2~3분)
+./lab start 01   # 문제 받기
+./lab check 01   # 채점 (막히면 ./lab hint 01, ./lab solution 01)</code></pre>
+  <p class="muted">무료 랩: 01 워커 노드 NotReady 복구 · 02 Gateway API로 경로별 트래픽 나누기 · 03 Helm 차트 설치와 값 바꾸기. 저장소: <a href="https://github.com/k8slab-kr/cka-lab-free">github.com/k8slab-kr/cka-lab-free</a></p>
+</section>
+
+<section>
+  <h2>랩 목록 (28개)</h2>
+  <p class="muted">도메인 비중(트러블슈팅 30%, 클러스터 25%, 네트워킹 20%, 워크로드 15%, 스토리지 10%)에 맞춰 나눴습니다. 모든 랩은 kubeadm v1.37 2노드 클러스터에서 "풀기 전 채점 실패 → 정답 적용 후 통과 → 원상 복구"를 자동 검증했습니다.</p>
+  <table>
+    <tr><th>번호</th><th>도메인</th><th>제목</th><th>목표</th></tr>
+    <tr><td>01</td><td>트러블슈팅</td><td>워커 노드 NotReady 복구 (kubelet) <span class="free">무료</span></td><td>8분</td></tr>
+    <tr><td>02</td><td>서비스·네트워킹</td><td>Gateway API로 경로별 트래픽 나누기 <span class="free">무료</span></td><td>10분</td></tr>
+    <tr><td>03</td><td>클러스터 구성</td><td>Helm 차트로 앱 설치하고 값 바꾸기 <span class="free">무료</span></td><td>7분</td></tr>
+    <tr><td>04</td><td>트러블슈팅</td><td>kube-scheduler 정적 파드 고장 복구</td><td>10분</td></tr>
+    <tr><td>05</td><td>트러블슈팅</td><td>CrashLoopBackOff 원인 찾아 고치기</td><td>8분</td></tr>
+    <tr><td>06</td><td>트러블슈팅</td><td>Service 에 엔드포인트가 없을 때</td><td>8분</td></tr>
+    <tr><td>07</td><td>트러블슈팅</td><td>클러스터 DNS(CoreDNS) 장애 복구</td><td>10분</td></tr>
+    <tr><td>08</td><td>트러블슈팅</td><td>리소스 사용량 확인(kubectl top)</td><td>5분</td></tr>
+    <tr><td>09</td><td>트러블슈팅</td><td>컨테이너 로그에서 ERROR 줄 뽑기</td><td>6분</td></tr>
+    <tr><td>10</td><td>트러블슈팅</td><td>etcd 상태 확인(endpoint health, member list)</td><td>5분</td></tr>
+    <tr><td>11</td><td>클러스터 구성</td><td>서비스어카운트에 최소 권한 RBAC 부여</td><td>7분</td></tr>
+    <tr><td>12</td><td>클러스터 구성</td><td>사용자 인증서(CSR)와 RBAC</td><td>12분</td></tr>
+    <tr><td>13</td><td>클러스터 구성</td><td>Kustomize 오버레이로 환경별 설정 바꾸기</td><td>10분</td></tr>
+    <tr><td>14</td><td>클러스터 구성</td><td>Helm 저장소 추가, 업그레이드, 롤백</td><td>12분</td></tr>
+    <tr><td>15</td><td>클러스터 구성</td><td>CRD 설치와 커스텀 리소스 만들기</td><td>10분</td></tr>
+    <tr><td>16</td><td>클러스터 구성</td><td>노드 유지보수: cordon과 drain</td><td>8분</td></tr>
+    <tr><td>17</td><td>클러스터 구성</td><td>확장 인터페이스 확인: CRI, CNI, CSI</td><td>8분</td></tr>
+    <tr><td>18</td><td>서비스·네트워킹</td><td>NetworkPolicy로 db 접근 제한하기</td><td>10분</td></tr>
+    <tr><td>19</td><td>서비스·네트워킹</td><td>서비스 유형: ClusterIP와 NodePort로 노출하기</td><td>8분</td></tr>
+    <tr><td>20</td><td>서비스·네트워킹</td><td>Ingress 리소스 작성하기(호스트·경로·TLS)</td><td>10분</td></tr>
+    <tr><td>21</td><td>서비스·네트워킹</td><td>CoreDNS에 사내 도메인(hosts) 추가하기</td><td>10분</td></tr>
+    <tr><td>22</td><td>워크로드·스케줄링</td><td>롤링 업데이트와 롤백</td><td>10분</td></tr>
+    <tr><td>23</td><td>워크로드·스케줄링</td><td>ConfigMap은 환경변수로, Secret은 파일로 주입</td><td>8분</td></tr>
+    <tr><td>24</td><td>워크로드·스케줄링</td><td>HPA로 CPU 기준 오토스케일링</td><td>10분</td></tr>
+    <tr><td>25</td><td>워크로드·스케줄링</td><td>taint·toleration·nodeAffinity로 파드 배치 제어</td><td>12분</td></tr>
+    <tr><td>26</td><td>스토리지</td><td>StorageClass로 동적 프로비저닝하기</td><td>10분</td></tr>
+    <tr><td>27</td><td>스토리지</td><td>PV·PVC 정적 바인딩(hostPath)</td><td>10분</td></tr>
+    <tr><td>28</td><td>스토리지</td><td>emptyDir 공유와 네이티브 사이드카</td><td>10분</td></tr>
+  </table>
+</section>
+
+<section id="buy">
+  <h2>전체 키트</h2>
+  <div class="grid">
+    <div class="card">
+      <b>CKA 4주 실전 랩 키트</b>
+      <div class="price">39,000원</div>
+      <div class="muted">출시가, 첫 30명까지. 이후 정가 49,000원</div>
+      <ul>
+        <li>자체 제작 랩 28개 + 자동 채점 + 힌트 + 해설</li>
+        <li>4주 학습 워크북(PDF): 일정표, 시험 환경 체크리스트, 개편 요약, 오답 기록표</li>
+        <li>커리큘럼이 바뀌면 1년 무료 업데이트</li>
+      </ul>
+      <a class="btn primary" id="buy-link" href="#buy">판매 오픈 준비 중</a>
+    </div>
+    <div class="card">
+      <b>설치는 한 줄</b>
+      구매 안내의 비밀번호로 Killercoda에서 바로 설치합니다.
+<pre><code>curl -fsSL https://k8slab-kr.github.io/install.sh \
+  | bash -s -- &lt;비밀번호&gt;</code></pre>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>실제 시험 문제인가요?</summary>아닙니다. 공개된 커리큘럼 항목을 바탕으로 직접 만든 연습 문제입니다. 시험 내용은 담고 있지 않습니다.</details>
+  <details><summary>합격을 보장하나요?</summary>보장하지 않습니다. 연습량을 채우고 약한 부분을 확인하는 도구입니다.</details>
+  <details><summary>어떤 환경이 필요한가요?</summary>브라우저와 Killercoda 무료 계정이면 됩니다. kubeadm 2노드(controlplane, node01) 클러스터라면 다른 환경에서도 동작합니다.</details>
+  <details><summary>환불이 되나요?</summary>디지털 자료 특성상 다운로드 후 단순 변심 환불은 어렵습니다. 파일 오류가 있으면 교체하고, 교체가 어려우면 환불합니다. 무료 랩 3개로 먼저 확인해 주세요.</details>
+  <details><summary>쿠버네티스 입문자도 되나요?</summary>파드, 디플로이먼트, 서비스 같은 기본 개념을 아는 분께 맞습니다.</details>
+</section>
+</main>
+
+<footer class="wrap">
+  K8s 실전랩. CKA 자격을 가진 인프라 엔지니어가 만든 비공식 연습 자료입니다. Linux Foundation·CNCF와 무관하며, Kubernetes와 CKA는 각 소유자의 상표입니다.
+  시험 정보는 <a href="https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/">공식 페이지</a>에서 확인하세요.
+</footer>
+</body>
+</html>
